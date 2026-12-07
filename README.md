@@ -17,7 +17,7 @@
 - **权限状态：** 检查是否已获得 `WRITE_SECURE_SETTINGS` 系统设置写入权限。
 - **ADB 命令复制：** 一键复制授权命令，不需要手动输入包名。
 - **当前数值：** 读取并显示 `aod_display_mode` 当前值。
-- **一键设置：** 将 `aod_display_mode` 写入为 `1)，并重新读取结果进行验证。
+- **一键设置：** 将 `aod_display_mode` 写入为 `1`，并重新读取结果进行验证。
 - **简洁界面：** 纯黑背景、白色文字和绿色操作按钮。
 - **系统安全区域：** 正常避开顶部状态栏和底部系统导航区域，不遮挡系统状态信息。
 - **轻量与隐私：** 不申请网络权限、不收集数据、不运行后台常驻服务。
@@ -30,7 +30,7 @@
 
 ### 1. 安装 APK
 
-在手机上下载并安装 Release 中的 `AOD-QuickFix-v1.0.0.apk)。
+在手机上下载并安装 Release 中的 `AOD-QuickFix-v1.0.0.apk`。
 
 ### 2. 开启 USB 调试
 
@@ -89,7 +89,7 @@ app/build/outputs/apk/debug/app-debug.apk
 
 ## 兼容性说明
 
-- 本应用修改的是 Android `Settings.Secure` 中的 `aod_display_mode`，将其设为 `1)。
+- 本应用修改的是 Android `Settings.Secure` 中的 `aod_display_mode`，将其设为 `1`。
 - 该参数是否生效取决于荣耀设备型号、MagicOS 版本及系统固件实现；不能保证所有荣耀机型都支持常亮全屏 AOD。
 - 如果应用显示写入成功但息屏效果没有变化，可能是当前系统版本不再使用该参数，或还有其他厂商限制。
 - 本应用不需要 Root，但必须通过 ADB 授予 `WRITE_SECURE_SETTINGS` 权限。
