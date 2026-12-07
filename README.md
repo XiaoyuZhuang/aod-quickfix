@@ -79,13 +79,14 @@ app/build/outputs/apk/debug/app-debug.apk
 
 ## 自动构建与 Release
 
-推送到 `main` 分支后，GitHub Actions 会自动：
+发布新版本时，先更新 `app/build.gradle.kts` 中的 `versionCode` 和 `versionName`，然后在源码提交后创建并推送版本标签，例如：
 
-1. 配置 JDK 17 与 Android SDK；
-2. 编译 Debug APK；
-3. 将 APK 发布到 GitHub Release `v1.0.0`。
+```bash
+git tag v1.0.1
+git push origin v1.0.1
+```
 
-最新安装包始终可以从 [Releases 页面](https://github.com/XiaoyuZhuang/aod-quickfix/releases/latest) 获取。
+GitHub Actions 会自动编译 APK，并将其发布到对应版本的 GitHub Release。最新安装包始终可以从 [Releases 页面](https://github.com/XiaoyuZhuang/aod-quickfix/releases/latest) 获取。
 
 ## 兼容性说明
 
