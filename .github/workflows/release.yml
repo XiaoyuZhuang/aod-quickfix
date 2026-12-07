@@ -2,9 +2,8 @@ name: Build and Release APK
 
 on:
   push:
-    branches:
-      - main
-  workflow_dispatch:
+    tags:
+      - "v*"
 
 permissions:
   contents: write
@@ -43,25 +42,19 @@ jobs:
       - name: Prepare release APK
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk dist/AOD-QuickFix-v1.0.0.apk
+          cp app/build/outputs/apk/debug/app-debug.apk "dist/AOD-QuickFix-${GITHUB_REF_NAME}.apk"
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: AOD QuickFix v1.0.0
-          target_commitish: main
+          tag_name: ${{ github.ref_name }}
+          name: AOD QuickFix ${{ github.ref_name }}
           body: |
-            ## AOD QuickFix v1.0.0
+            AOD QuickFix ${{ github.ref_name }}
 
-            - 首个正式版本
-            - 显示 WRITE_SECURE_SETTINGS 授权状态
-            - 一键复制 ADB 授权命令
-            - 读取当前 aod_display_mode 数值
-            - 一键将 aod_display_mode 设置为 1，并重新读取验证
-
-            下载 APK 后，按仓库 README 完成一次性 ADB 授权即可使用。
-          files: dist/AOD-QuickFix-v1.0.0.apk
+            在不支持常亮全屏 AOD 的荣耀设备上，尝试将 aod_display_mode 设置为 1。
+            安装后请按 README 完成一次性 ADB 授权。
+          files: dist/AOD-QuickFix-${{ github.ref_name }}.apk
           fail_on_unmatched_files: true
           overwrite_files: true
           make_latest: true
